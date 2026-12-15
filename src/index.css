@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --color-snow: #F8FAFC;
+    --color-forest: #0B2545;
+    --color-forest-dark: #06162B;
+    --color-charcoal: #0A192F;
+    --color-ice: #A8DADC;
+    --color-ice-soft: #EBF6F7;
+    --color-mountain-grey: #64748B;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: 'Montserrat', 'Inter', sans-serif;
+  }
+
+  .font-serif-accent {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+.parallax-bg {
+  background-image: linear-gradient(
+      to bottom,
+      rgba(10, 25, 47, 0.72),
+      rgba(11, 37, 69, 0.82)
+    ),
+    url('/images/hero-bg.jpg');
+  background-attachment: fixed;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+}
+
+.glass-card {
+  position: relative;
+  overflow: hidden;
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.28);
+  transform-style: preserve-3d;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.55s ease, background 0.4s ease;
+}
+
+.glass-card::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  background: radial-gradient(
+    circle at 30% 30%,
+    rgba(168, 218, 220, 0.28),
+    rgba(255, 255, 255, 0.05) 45%,
+    transparent 70%
+  );
+  opacity: 0;
+  transform: translate3d(-25%, -25%, 0) scale(0.9);
+  transition: opacity 0.6s ease, transform 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.glass-card:hover {
+  transform: perspective(1000px) translate3d(0, -8px, 18px) rotateX(2deg);
+  box-shadow: 0 20px 45px rgba(10, 25, 47, 0.45), 0 0 24px rgba(168, 218, 220, 0.2);
+}
+
+.glass-card:hover::before {
+  opacity: 1;
+  transform: translate3d(15%, 15%, 0) scale(1.15);
+}
+
+.glass-card-light {
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  box-shadow: 0 8px 32px rgba(11, 37, 69, 0.12);
+}
