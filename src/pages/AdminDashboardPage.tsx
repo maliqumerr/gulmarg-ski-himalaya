@@ -55,7 +55,7 @@ export const AdminDashboardPage: React.FC = () => {
   const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     const ok = await loginAdmin(username, password);
-    if (!ok) setLoginError('Invalid credentials. Default: admin / gulmarg2026');
+    if (!ok) setLoginError('Invalid administrator credentials.');
   };
 
   if (!isAdmin) {
