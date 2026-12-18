@@ -106,6 +106,14 @@ export const Navbar: React.FC = () => {
               Our Guides
             </Link>
             <Link
+              to="/about-founder"
+              className={`hover:text-[#0B2545] transition-colors ${
+                isActive('/about-founder') ? 'text-[#0B2545] font-semibold' : ''
+              }`}
+            >
+              Founder
+            </Link>
+            <Link
               to="/about"
               className={`hover:text-[#0B2545] transition-colors ${
                 isActive('/about') ? 'text-[#0B2545] font-semibold' : ''

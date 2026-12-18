@@ -12,6 +12,7 @@ import { BookingPage } from './pages/BookingPage';
 import { GalleryPage } from './pages/GalleryPage';
 import { AdminDashboardPage } from './pages/AdminDashboardPage';
 import { OurGuidesPage } from './pages/OurGuidesPage';
+import { FounderPage } from './pages/FounderPage';
 import {
   AboutGulmargPage,
   AboutPage,
@@ -41,6 +42,7 @@ export function App() {
               <Route path="/" element={<HomePage />} />
               <Route path="/about" element={<AboutPage />} />
               <Route path="/our-guides" element={<OurGuidesPage />} />
+              <Route path="/about-founder" element={<FounderPage />} />
               <Route
                 path="/packages"
                 element={
