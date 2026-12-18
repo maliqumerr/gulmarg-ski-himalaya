@@ -1,6 +1,6 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { Facebook, Globe, Instagram, Mail, MapPin, Phone, Shield } from 'lucide-react';
+import { Facebook, Globe, Instagram, Mail, MapPin, Phone } from 'lucide-react';
 import { BrandLogo } from './BrandLogo';
 import { useStore } from '../context/StoreContext';
 
@@ -158,13 +158,6 @@ export const Footer: React.FC = () => {
           <div className="flex items-center gap-5">
             <Link to="/contact" className="hover:text-slate-300">
               Contact Us
-            </Link>
-            <Link
-              to="/admin"
-              className="inline-flex items-center gap-1.5 text-slate-400 hover:text-[#A8DADC] transition-colors"
-            >
-              <Shield className="w-3.5 h-3.5" />
-              Admin Dashboard
             </Link>
           </div>
         </div>
