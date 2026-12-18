@@ -1,0 +1,511 @@
+import { GalleryItem, SiteSettings, SkiPackage, Testimonial } from '../types';
+
+export const DEFAULT_SITE_SETTINGS: SiteSettings = {
+  brandName: 'Gulmarg Ski Himalaya',
+  tagline: "Discover Kashmir's Winter Wonderland",
+  heroHeading: 'Experience the Magic of Skiing in Gulmarg',
+  heroSubtitle: "Discover Kashmir's Winter Wonderland with Gulmarg Ski Himalaya.",
+  heroImage: '/images/apharwat-map.jpg',
+  whatsappNumber: '+918491802446',
+  phone: '+91-9622448850 / +91-8491802446',
+  email: 'info@gulmargskihimalaya.com',
+  address: 'Gulmarg Ski Himalayas, Gulmarg, Kashmir, India',
+  seasonNote: 'Winter Season: December – April | Apharwat Peak & Gulmarg Gondola',
+};
+
+export const INITIAL_PACKAGES: SkiPackage[] = [
+  {
+    id: 'beg-3',
+    slug: '3-day-beginner-ski-package',
+    name: '3-Day Beginner Ski Package',
+    category: 'beginner',
+    durationDays: 3,
+    durationLabel: '3 Days / 2 Nights',
+    skillLevel: 'First-Time & Beginner',
+    shortDescription:
+      'An ideal introduction to alpine skiing on Gulmarg’s gentle snow meadows with dedicated instruction, fitted gear, and comfortable mountain stays.',
+    heroImage: '/images/ski-cover.jpg',
+    dailySchedule: '09:30 AM – 03:30 PM daily on-snow coaching with midday warm break.',
+    trainingDetails:
+      'Covers ski equipment familiarization, stance and balance, gliding, snowplough braking, controlled stopping, and linking your first beginner turns.',
+    equipmentInfo:
+      'Complete alpine ski set included: modern carving skis, fitted ski boots, poles, and safety helmet.',
+    instructorInfo:
+      'Dedicated English-speaking local Gulmarg ski instructor (small group or 1-on-1 ratio options).',
+    accommodationInfo:
+      '2 nights in a curated Gulmarg alpine hotel or chalet (Standard, Deluxe, or Boutique tiers).',
+    transportationInfo:
+      'Optional Srinagar Airport (SXR) to Gulmarg private 4x4 winter transfer available on request.',
+    included: [
+      '3 days of structured beginner ski instruction',
+      'Full ski equipment rental (skis, boots, poles, helmet)',
+      '2 nights accommodation with breakfast & dinner',
+      'Beginner slope & baby-lift access',
+      'On-snow hydration & hot tea breaks',
+    ],
+    excluded: [
+      'Airfare or train tickets to Srinagar',
+      'Gulmarg Gondola Phase 1 & 2 tickets (if sightseeing)',
+      'Personal winter clothing (jacket, pants, gloves, goggles)',
+      'Travel & winter sports insurance',
+      'Lunches and personal expenses',
+    ],
+    pricing: {
+      basePricePlaceholder: '₹18,500 / $225',
+      singleOccupancy: '₹22,500',
+      doubleSharing: '₹18,500 per person',
+      groupDiscount: '10% off for 4+ guests',
+      seasonalOffer: 'Early-bird winter discount available',
+      hotelCategory: 'Deluxe Alpine Hotel',
+      guestRange: '1 – 8 Guests',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Introduction to Skiing, Equipment Fitting & Balance',
+        description:
+          'Arrive at the Gulmarg Ski Himalaya base, get professionally fitted for skis, boots, and helmet, and step onto the snow for stance, balance, and flat-ground gliding.',
+        schedule: '09:30 AM Fitting | 10:30 AM – 03:00 PM Gentle Slope Basics',
+      },
+      {
+        day: 2,
+        title: 'Snowplough Techniques, Stopping & Basic Turns',
+        description:
+          'Build confidence on the nursery slope by mastering the snowplough wedge, speed control, safe stopping, and initiating your first left and right turns.',
+        schedule: '09:30 AM Warm-up | 10:00 AM – 03:30 PM Wedge & Turning Drills',
+      },
+      {
+        day: 3,
+        title: 'Practising Turns & Skiing Independently on Beginner Slopes',
+        description:
+          'Link smooth snowplough turns down the full beginner run, ride the surface lift independently, and finish with a celebratory afternoon descent.',
+        schedule: '09:30 AM – 03:00 PM Linked Turns & Independent Practice',
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: 'beg-5',
+    slug: '5-day-beginner-ski-package',
+    name: '5-Day Beginner Ski Package',
+    category: 'beginner',
+    durationDays: 5,
+    durationLabel: '5 Days / 4 Nights',
+    skillLevel: 'First-Time to Confident Beginner',
+    shortDescription:
+      'Our most popular beginner course—progress from your very first glide to confident parallel-ready turns on Gulmarg’s scenic Phase 1 runs.',
+    heroImage: '/images/beginner-5day.jpg',
+    dailySchedule: '09:30 AM – 04:00 PM daily progressive coaching & guided runs.',
+    trainingDetails:
+      'Structured 5-day progression from snowplough fundamentals to edge control, rhythm, chairlift/surface-lift confidence, and longer green/easy-blue slopes.',
+    equipmentInfo:
+      'Full alpine ski package (skis, boots, poles, helmet) with daily waxing and fit adjustments.',
+    instructorInfo:
+      'Experienced Gulmarg ski instructor guiding you at your pace with video feedback.',
+    accommodationInfo:
+      '4 nights in a warm, centrally heated Gulmarg hotel or mountain lodge.',
+    transportationInfo:
+      'Srinagar Airport (SXR) round-trip winter 4x4 transfer can be bundled.',
+    included: [
+      '5 days of progressive beginner-to-novice ski coaching',
+      'Complete ski equipment rental for all 5 days',
+      '4 nights accommodation with daily breakfast & dinner',
+      'Beginner & progression slope lift passes',
+      'Mid-course technique review',
+    ],
+    excluded: [
+      'Flights to/from Srinagar (SXR)',
+      'Gondola Phase 2 high-altitude tickets',
+      'Personal ski apparel & goggles',
+      'Personal travel insurance',
+    ],
+    pricing: {
+      basePricePlaceholder: '₹28,500 / $345',
+      singleOccupancy: '₹34,000',
+      doubleSharing: '₹28,500 per person',
+      groupDiscount: '12% off for 4+ guests',
+      seasonalOffer: 'Complimentary equipment upgrade',
+      hotelCategory: 'Deluxe / Boutique Alpine Stay',
+      guestRange: '1 – 10 Guests',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Arrival, Gear Fitting & First Glides',
+        description:
+          'Meet your instructor, dial in boot and ski fit, and learn posture, falling safely, and gliding on flat terrain.',
+        schedule: '09:30 AM – 03:30 PM',
+      },
+      {
+        day: 2,
+        title: 'Snowplough Braking & Speed Control',
+        description:
+          'Develop reliable stopping power and controlled speed on gentle inclines using the snowplough wedge.',
+        schedule: '09:30 AM – 03:30 PM',
+      },
+      {
+        day: 3,
+        title: 'Linked Turns & Surface Lift Mastery',
+        description:
+          'Connect rhythmic turns across the slope and become comfortable riding the drag/surface lift.',
+        schedule: '09:30 AM – 04:00 PM',
+      },
+      {
+        day: 4,
+        title: 'Edge Control & Longer Meadow Runs',
+        description:
+          'Transition toward parallel ski alignment, traverse steeper pitches safely, and explore wider Gulmarg meadows.',
+        schedule: '09:30 AM – 04:00 PM',
+      },
+      {
+        day: 5,
+        title: 'Guided Consolidation & Mountain Experience',
+        description:
+          'Enjoy a full day of guided runs putting all your new skills together against the backdrop of Apharwat Peak.',
+        schedule: '09:30 AM – 03:30 PM',
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: 'beg-7',
+    slug: '7-day-beginner-ski-package',
+    name: '7-Day Beginner Ski Package',
+    category: 'beginner',
+    durationDays: 7,
+    durationLabel: '7 Days / 6 Nights',
+    skillLevel: 'Beginner to Early Intermediate',
+    shortDescription:
+      'A complete week-long Himalayan immersion designed to take absolute beginners all the way to confident, independent parallel-style skiing.',
+    heroImage: '/images/gallery/1.jpeg',
+    dailySchedule: '09:30 AM – 04:00 PM daily with a mid-week recovery & sightseeing option.',
+    trainingDetails:
+      'Full curriculum: stance, snowplough, stem-christie turns, early parallel skiing, varied snow conditions, and guided Kongdori (Phase 1) descents.',
+    equipmentInfo:
+      'Premium alpine skis, thermo-fitted boots, poles, and helmet included throughout.',
+    instructorInfo:
+      'Dedicated senior Gulmarg ski instructor for the entire 7-day journey.',
+    accommodationInfo:
+      '6 nights in a handpicked Gulmarg mountain resort with heated rooms and Kashmiri hospitality.',
+    transportationInfo:
+      'Srinagar Airport (SXR) – Gulmarg return transfers available.',
+    included: [
+      '7 days of comprehensive ski instruction',
+      'Full week ski equipment rental',
+      '6 nights accommodation with breakfast & dinner',
+      'Beginner & Kongdori Phase 1 lift coordination',
+      'End-of-week mountain photography session',
+    ],
+    excluded: [
+      'Airfare to Srinagar',
+      'Gondola Phase 2 tickets',
+      'Personal ski clothing & insurance',
+      'Lunches & personal expenses',
+    ],
+    pricing: {
+      basePricePlaceholder: '₹38,500 / $465',
+      singleOccupancy: '₹45,000',
+      doubleSharing: '₹38,500 per person',
+      groupDiscount: '15% off for 4+ guests',
+      seasonalOffer: 'Free Srinagar transfer for 4+ guests',
+      hotelCategory: 'Premium Alpine Resort',
+      guestRange: '1 – 12 Guests',
+    },
+    itinerary: [
+      {
+        day: 1,
+        title: 'Welcome, Fitting & Snow Familiarization',
+        description: 'Equipment fitting, balance drills, and gentle gliding.',
+        schedule: '09:30 AM – 03:30 PM',
+      },
+      {
+        day: 2,
+        title: 'Snowplough & Controlled Stopping',
+        description: 'Mastering the wedge, speed control, and safe stops.',
+        schedule: '09:30 AM – 03:30 PM',
+      },
+      {
+        day: 3,
+        title: 'Rhythmic Turning & Lift Confidence',
+        description: 'Linking smooth turns and riding beginner lifts.',
+        schedule: '09:30 AM – 04:00 PM',
+      },
+      {
+        day: 4,
+        title: 'Stem-Christie & Edge Awareness',
+        description: 'Bringing skis closer together at the end of each turn.',
+        schedule: '09:30 AM – 04:00 PM',
+      },
+      {
+        day: 5,
+        title: 'Kongdori (Phase 1) Scenic Runs',
+        description: 'Guided beginner-friendly runs through pine-lined trails.',
+        schedule: '09:30 AM – 04:00 PM',
+      },
+      {
+        day: 6,
+        title: 'Early Parallel Skiing & Variable Snow',
+        description: 'Refining parallel turns and adapting to fresh snow.',
+        schedule: '09:30 AM – 04:00 PM',
+      },
+      {
+        day: 7,
+        title: 'Independent Descent & Farewell',
+        description: 'Full morning of confident skiing and departure.',
+        schedule: '09:30 AM – 02:30 PM',
+      },
+    ],
+    featured: true,
+  },
+  {
+    id: 'int-5',
+    slug: 'intermediate-ski-package',
+    name: '5-Day Intermediate Ski Package',
+    category: 'intermediate',
+    durationDays: 5,
+    durationLabel: '5 Days / 4 Nights',
+    skillLevel: 'Intermediate',
+    shortDescription:
+      'Refine your parallel turns, carve steeper groomed runs, and explore off-piste pine glades around Kongdori.',
+    heroImage: '/images/intermediate-cover.jpg',
+    dailySchedule: '09:00 AM – 04:00 PM',
+    trainingDetails: 'Dynamic parallel carving, pole-plant timing, mogul basics, and powder introduction.',
+    equipmentInfo: 'All-mountain performance skis, boots, poles, and helmet.',
+    instructorInfo: 'Senior Gulmarg mountain instructor.',
+    accommodationInfo: '4 nights in a heated Gulmarg hotel with breakfast & dinner.',
+    transportationInfo: 'Optional Srinagar Airport 4x4 transfer.',
+    included: ['5 days coaching', 'All-mountain ski rental', '4 nights stay (MAP)', 'Phase 1 lift guidance'],
+    excluded: ['Flights', 'Gondola Phase 2 pass', 'Insurance'],
+    pricing: {
+      basePricePlaceholder: '₹XX,XXX / $XXX (Editable)',
+      singleOccupancy: '₹XX,XXX (Editable)',
+      doubleSharing: '₹XX,XXX (Editable)',
+      groupDiscount: '10% for groups (Editable)',
+      seasonalOffer: 'Peak-winter special (Editable)',
+      hotelCategory: 'Deluxe Alpine Hotel',
+      guestRange: '1 – 8 Guests',
+    },
+    itinerary: [
+      { day: 1, title: 'Assessment & Parallel Refinement', description: 'Warm-up runs and stance calibration.', schedule: '09:00 AM – 04:00 PM' },
+      { day: 2, title: 'Dynamic Carving & Pole Plants', description: 'Shorter, crisper turns on steeper slopes.', schedule: '09:00 AM – 04:00 PM' },
+      { day: 3, title: 'Tree-Line & Off-Piste Intro', description: 'Navigating soft snow among Himalayan pines.', schedule: '09:00 AM – 04:00 PM' },
+      { day: 4, title: 'Variable Terrain & Speed Control', description: 'Handling ungroomed snow and bowls.', schedule: '09:00 AM – 04:00 PM' },
+      { day: 5, title: 'Full Mountain Tour', description: 'Guided intermediate tour across Gulmarg.', schedule: '09:00 AM – 03:30 PM' },
+    ],
+  },
+  {
+    id: 'adv-5',
+    slug: 'advanced-backcountry-ski-package',
+    name: '5-Day Advanced & Apharwat Powder Package',
+    category: 'advanced',
+    durationDays: 5,
+    durationLabel: '5 Days / 4 Nights',
+    skillLevel: 'Advanced / Expert',
+    shortDescription:
+      'High-altitude freeride skiing from Apharwat Peak (4,390m) with experienced local mountain guides and avalanche safety briefing.',
+    heroImage: '/images/gallery/11.jpeg',
+    dailySchedule: '08:30 AM – 04:00 PM',
+    trainingDetails: 'Deep powder technique, steep chutes, alpine bowls, and backcountry safety.',
+    equipmentInfo: 'Wide-waist freeride powder skis and safety gear (beacon, shovel, probe).',
+    instructorInfo: 'Experienced Gulmarg high-altitude ski guide.',
+    accommodationInfo: '4 nights in a premium Gulmarg lodge.',
+    transportationInfo: 'Private Srinagar Airport 4x4 transfer available.',
+    included: ['5 days mountain guiding', 'Powder ski & safety kit', '4 nights stay', 'Avalanche briefing'],
+    excluded: ['Gondola Phase 2 tickets', 'Flights', 'Mountain rescue insurance'],
+    pricing: {
+      basePricePlaceholder: '₹XX,XXX / $XXX (Editable)',
+      singleOccupancy: '₹XX,XXX (Editable)',
+      doubleSharing: '₹XX,XXX (Editable)',
+      groupDiscount: 'Custom group rates (Editable)',
+      seasonalOffer: 'Powder-season package (Editable)',
+      hotelCategory: 'Premium Mountain Lodge',
+      guestRange: '1 – 6 Guests',
+    },
+    itinerary: [
+      { day: 1, title: 'Safety Briefing & Phase 1 Warm-Up', description: 'Beacon check and snowpack assessment.', schedule: '08:30 AM – 04:00 PM' },
+      { day: 2, title: 'Apharwat Bowl Descents', description: 'High-alpine powder runs from Phase 2.', schedule: '08:30 AM – 04:00 PM' },
+      { day: 3, title: 'Steep Chutes & Ridge Lines', description: 'Technical freeride lines with your guide.', schedule: '08:30 AM – 04:00 PM' },
+      { day: 4, title: 'Backcountry Pine Glades', description: 'Deep-snow tree runs to Baba Reshi.', schedule: '08:30 AM – 04:00 PM' },
+      { day: 5, title: 'Final Apharwat Summit Run', description: 'Closing freeride descent and wrap-up.', schedule: '08:30 AM – 03:30 PM' },
+    ],
+  },
+  {
+    id: 'sb-3',
+    slug: '3-day-snowboarding-package',
+    name: '3-Day Gulmarg Snowboarding Package',
+    category: 'snowboarding',
+    durationDays: 3,
+    durationLabel: '3 Days / 2 Nights',
+    skillLevel: 'Beginner & Intermediate',
+    shortDescription:
+      'Learn toe-side and heel-side edge control or carve fresh Himalayan powder with our dedicated snowboarding instructors.',
+    heroImage: '/images/snowboarding-cover.jpg',
+    dailySchedule: '09:30 AM – 03:30 PM',
+    trainingDetails: 'Stance setup, falling-leaf, heel/toe edge transitions, and linked carving.',
+    equipmentInfo: 'Snowboard, bindings, snowboard boots, and helmet included.',
+    instructorInfo: 'Dedicated Gulmarg snowboard instructor.',
+    accommodationInfo: '2 nights in a cozy Gulmarg hotel.',
+    transportationInfo: 'Optional Srinagar Airport transfer.',
+    included: ['3 days snowboard coaching', 'Full snowboard gear', '2 nights stay (MAP)'],
+    excluded: ['Flights', 'Gondola tickets', 'Personal apparel'],
+    pricing: {
+      basePricePlaceholder: '₹XX,XXX / $XXX (Editable)',
+      singleOccupancy: '₹XX,XXX (Editable)',
+      doubleSharing: '₹XX,XXX (Editable)',
+      groupDiscount: '10% for 4+ riders (Editable)',
+      seasonalOffer: 'Winter special (Editable)',
+      hotelCategory: 'Deluxe Alpine Hotel',
+      guestRange: '1 – 8 Guests',
+    },
+    itinerary: [
+      { day: 1, title: 'Stance, Skating & Heel-Side Slide', description: 'Board setup, balance, and controlled heel-edge braking.', schedule: '09:30 AM – 03:30 PM' },
+      { day: 2, title: 'Toe-Side Edge & Falling Leaf', description: 'Building confidence on both edges.', schedule: '09:30 AM – 03:30 PM' },
+      { day: 3, title: 'Linking C-Turns & S-Turns', description: 'Smoothly connecting turns down the beginner slope.', schedule: '09:30 AM – 03:30 PM' },
+    ],
+  },
+];
+
+export const INITIAL_GALLERY: GalleryItem[] = [
+  {
+    id: 'u1',
+    title: 'Gulmarg Alpine Slopes',
+    category: 'Gulmarg Snow Mountains',
+    imageUrl: '/images/gallery/1.jpeg',
+    alt: 'Gulmarg snow-covered alpine slopes',
+    type: 'image',
+  },
+  {
+    id: 'u2',
+    title: 'Skiing in Gulmarg Powder',
+    category: 'Skiing Activities',
+    imageUrl: '/images/gallery/2.jpeg',
+    alt: 'Skiing in Gulmarg Kashmir powder snow',
+    type: 'image',
+  },
+  {
+    id: 'u3',
+    title: 'Himalayan Winter Panorama',
+    category: 'Winter Landscapes',
+    imageUrl: '/images/gallery/3.jpeg',
+    alt: 'Himalayan winter landscape in Gulmarg',
+    type: 'image',
+  },
+  {
+    id: 'u4',
+    title: 'Guided Ski Session',
+    category: 'Ski Instructors',
+    imageUrl: '/images/gallery/4.jpeg',
+    alt: 'Ski instructor guiding guests in Gulmarg',
+    type: 'image',
+  },
+  {
+    id: 'u5',
+    title: 'Apharwat Mountain Views',
+    category: 'Apharwat Mountain',
+    imageUrl: '/images/gallery/5.jpeg',
+    alt: 'Apharwat mountain peak in winter',
+    type: 'image',
+  },
+  {
+    id: 'u6',
+    title: 'Snowboarding Adventure',
+    category: 'Snowboarding',
+    imageUrl: '/images/gallery/6.jpeg',
+    alt: 'Snowboarding in Gulmarg Himalayas',
+    type: 'image',
+  },
+  {
+    id: 'u7',
+    title: 'Gulmarg Gondola & Pines',
+    category: 'Gondola',
+    imageUrl: '/images/gallery/7.jpeg',
+    alt: 'Gulmarg Gondola and snow-covered pines',
+    type: 'image',
+  },
+  {
+    id: 'u8',
+    title: 'Tourist Ski Experience',
+    category: 'Tourist Experiences',
+    imageUrl: '/images/gallery/8.jpeg',
+    alt: 'Guests enjoying skiing in Gulmarg',
+    type: 'image',
+  },
+  {
+    id: 'u9',
+    title: 'Fresh Snowfall Morning',
+    category: 'Winter Landscapes',
+    imageUrl: '/images/gallery/9.jpeg',
+    alt: 'Fresh snowfall in Gulmarg Kashmir',
+    type: 'image',
+  },
+  {
+    id: 'u10',
+    title: 'Beginner Slope Practice',
+    category: 'Skiing Activities',
+    imageUrl: '/images/gallery/10.jpeg',
+    alt: 'Beginner skiers practising on Gulmarg slopes',
+    type: 'image',
+  },
+  {
+    id: 'u11',
+    title: 'High-Altitude Ridge',
+    category: 'Apharwat Mountain',
+    imageUrl: '/images/gallery/11.jpeg',
+    alt: 'High-altitude ridge in Gulmarg',
+    type: 'image',
+  },
+  {
+    id: 'u12',
+    title: 'Kashmir Winter Wonderland',
+    category: 'Gulmarg Snow Mountains',
+    imageUrl: '/images/gallery/12.jpeg',
+    alt: 'Kashmir winter wonderland in Gulmarg',
+    type: 'image',
+  },
+  {
+    id: 'u13',
+    title: 'Alpine Ski Training',
+    category: 'Ski Instructors',
+    imageUrl: '/images/gallery/13.jpeg',
+    alt: 'Alpine ski training session in Gulmarg',
+    type: 'image',
+  },
+  {
+    id: 'u14',
+    title: 'Gulmarg Mountain Memories',
+    category: 'Tourist Experiences',
+    imageUrl: '/images/gallery/14.jpeg',
+    alt: 'Memorable ski experience in Gulmarg',
+    type: 'image',
+  },
+];
+
+export const INITIAL_TESTIMONIALS: Testimonial[] = [
+  {
+    id: 't1',
+    guestName: 'Aarav Mehta',
+    origin: 'Mumbai, India',
+    packageTaken: '5-Day Beginner Ski Package',
+    rating: 5,
+    quote:
+      'I had never seen snow before arriving in Gulmarg. By Day 4 I was linking turns down the meadow with total confidence. The instructors were patient, warm, and deeply knowledgeable.',
+  },
+  {
+    id: 't2',
+    guestName: 'Elena Vance',
+    origin: 'London, UK',
+    packageTaken: '5-Day Advanced & Apharwat Powder Package',
+    rating: 5,
+    quote:
+      'Gulmarg Ski Himalaya organized everything seamlessly—from our Srinagar pickup to fresh powder lines off Apharwat. Truly world-class mountain hospitality.',
+  },
+  {
+    id: 't3',
+    guestName: 'Rohan & Priya Kapoor',
+    origin: 'New Delhi, India',
+    packageTaken: '3-Day Beginner Ski Package',
+    rating: 5,
+    quote:
+      'The equipment was spotless, the hotel was cozy, and our instructor made every hour on the snow unforgettable. We are already planning our 7-day return.',
+  },
+];
