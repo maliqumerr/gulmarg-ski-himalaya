@@ -118,7 +118,7 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       }
     } catch {
       // Fallback for Vite-only preview
-      if (username === 'admin' && password === 'gulmarg2026') {
+      if (username === 'musa01' && password === 'gulmargskiking') {
         setIsAdmin(true);
         sessionStorage.setItem('gsh_admin', 'true');
         return true;

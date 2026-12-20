@@ -60,8 +60,8 @@ app.post('/api/bookings', (req, res) => {
 
 app.post('/api/admin/login', (req, res) => {
   const { username, password } = req.body;
-  const adminUser = process.env.ADMIN_USER || 'admin';
-  const adminPass = process.env.ADMIN_PASS || 'gulmarg2026';
+  const adminUser = process.env.ADMIN_USER || 'musa01';
+  const adminPass = process.env.ADMIN_PASS || 'gulmargskiking';
   if (username === adminUser && password === adminPass) {
     res.json({ ok: true, token: 'gsh-admin-session' });
   } else {

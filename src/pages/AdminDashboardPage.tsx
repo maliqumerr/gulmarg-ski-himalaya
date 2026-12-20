@@ -25,7 +25,7 @@ export const AdminDashboardPage: React.FC = () => {
     updateSettings,
   } = useStore();
 
-  const [username, setUsername] = useState('admin');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [loginError, setLoginError] = useState('');
   const [tab, setTab] = useState<'bookings' | 'packages' | 'gallery' | 'testimonials' | 'settings'>('bookings');
