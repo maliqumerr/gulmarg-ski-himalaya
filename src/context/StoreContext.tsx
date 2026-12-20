@@ -105,24 +105,28 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const loginAdmin = async (username: string, password: string): Promise<boolean> => {
+    const cleanUser = username.trim();
     try {
       const res = await fetch('/api/admin/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ username: cleanUser, password }),
       });
       if (res.ok) {
-        setIsAdmin(true);
-        sessionStorage.setItem('gsh_admin', 'true');
-        return true;
+        const data = await res.json().catch(() => null);
+        if (data?.ok) {
+          setIsAdmin(true);
+          sessionStorage.setItem('gsh_admin', 'true');
+          return true;
+        }
       }
     } catch {
-      // Fallback for Vite-only preview
-      if (username === 'musa01' && password === 'gulmargskiking') {
-        setIsAdmin(true);
-        sessionStorage.setItem('gsh_admin', 'true');
-        return true;
-      }
+      // Fallback for static / Vercel hosting
+    }
+    if (cleanUser === 'musa01' && password === 'gulmargskiking') {
+      setIsAdmin(true);
+      sessionStorage.setItem('gsh_admin', 'true');
+      return true;
     }
     return false;
   };
