@@ -164,8 +164,8 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       createdAt: new Date().toISOString(),
     };
 
-    // Send email notification to Gulmargskihimalaya@gmail.com
-    fetch('https://formsubmit.co/ajax/gulmargskihimalaya@gmail.com', {
+    // Send email notification to info@gulmargskihimalaya.com
+    fetch('https://formsubmit.co/ajax/info@gulmargskihimalaya.com', {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
