@@ -164,10 +164,13 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       createdAt: new Date().toISOString(),
     };
 
-    // Send email notification to info@gulmargskihimalaya.com
+    // Send email notification to info@gulmargskihimalaya.com (with 4s timeout so UI never hangs)
     try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 4000);
       await fetch('https://formsubmit.co/ajax/info@gulmargskihimalaya.com', {
         method: 'POST',
+        signal: controller.signal,
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
@@ -192,8 +195,9 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
           'Additional Requirements': booking.additionalRequirements || 'None',
         }),
       });
+      clearTimeout(timeout);
     } catch {
-      // ignore network errors so booking still saves locally
+      // ignore network/timeout errors so booking still saves locally
     }
 
     try {

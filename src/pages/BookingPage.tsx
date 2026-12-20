@@ -29,9 +29,12 @@ export const BookingPage: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitting(true);
-    await submitBooking(form);
-    setSubmitting(false);
-    setSubmitted(true);
+    try {
+      await submitBooking(form);
+      setSubmitted(true);
+    } finally {
+      setSubmitting(false);
+    }
   };
 
   return (
