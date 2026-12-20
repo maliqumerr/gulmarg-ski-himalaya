@@ -74,10 +74,20 @@ export const BookingPage: React.FC = () => {
                   href={buildWhatsAppUrl(form.selectedPackage)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] text-white font-semibold text-sm hover:bg-[#1ebe5d]"
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#25D366] text-white font-semibold text-sm hover:bg-[#1ebe5d]"
                 >
                   <MessageCircle className="w-4 h-4" />
                   Continue on WhatsApp
+                </a>
+                <a
+                  href={`mailto:info@gulmargskihimalaya.com?subject=${encodeURIComponent(
+                    `New Inquiry for: ${form.selectedPackage}`
+                  )}&body=${encodeURIComponent(
+                    `Full Name: ${form.fullName}\nEmail: ${form.email}\nPhone: ${form.phone}\nWhatsApp: ${form.whatsapp}\nPackage: ${form.selectedPackage}\nArrival: ${form.arrivalDate}\nDeparture: ${form.departureDate}\nGuests: ${form.guests}\nExperience: ${form.experienceLevel}\nAccommodation: ${form.accommodationPreference}\nNotes: ${form.additionalRequirements}`
+                  )}`}
+                  className="inline-flex items-center justify-center gap-2 px-7 py-3.5 rounded-full bg-[#0B2545] text-white font-semibold text-sm hover:bg-[#06162B]"
+                >
+                  Send via Email App
                 </a>
                 <button
                   type="button"

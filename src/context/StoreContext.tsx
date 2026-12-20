@@ -165,28 +165,36 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     };
 
     // Send email notification to info@gulmargskihimalaya.com
-    fetch('https://formsubmit.co/ajax/info@gulmargskihimalaya.com', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        Accept: 'application/json',
-      },
-      body: JSON.stringify({
-        _subject: `New Inquiry for: ${booking.selectedPackage}`,
-        _template: 'table',
-        'Full Name': booking.fullName,
-        'Email Address': booking.email,
-        'Phone Number': booking.phone,
-        'WhatsApp Number': booking.whatsapp || 'Same as phone',
-        'Selected Package': booking.selectedPackage,
-        'Arrival Date': booking.arrivalDate,
-        'Departure Date': booking.departureDate,
-        'Number of Guests': booking.guests,
-        'Skiing Experience': booking.experienceLevel,
-        'Accommodation Preference': booking.accommodationPreference,
-        'Additional Requirements': booking.additionalRequirements || 'None',
-      }),
-    }).catch(() => {});
+    try {
+      await fetch('https://formsubmit.co/ajax/info@gulmargskihimalaya.com', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          name: booking.fullName,
+          email: booking.email,
+          _replyto: booking.email,
+          _subject: `New Inquiry for: ${booking.selectedPackage}`,
+          _captcha: 'false',
+          _template: 'table',
+          'Full Name': booking.fullName,
+          'Email Address': booking.email,
+          'Phone Number': booking.phone,
+          'WhatsApp Number': booking.whatsapp || 'Same as phone',
+          'Selected Package': booking.selectedPackage,
+          'Arrival Date': booking.arrivalDate,
+          'Departure Date': booking.departureDate,
+          'Number of Guests': booking.guests,
+          'Skiing Experience': booking.experienceLevel,
+          'Accommodation Preference': booking.accommodationPreference,
+          'Additional Requirements': booking.additionalRequirements || 'None',
+        }),
+      });
+    } catch {
+      // ignore network errors so booking still saves locally
+    }
 
     try {
       const res = await fetch('/api/bookings', {
