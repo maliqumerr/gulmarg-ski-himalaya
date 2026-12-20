@@ -163,6 +163,31 @@ export const StoreProvider: React.FC<{ children: React.ReactNode }> = ({ childre
       status: 'new',
       createdAt: new Date().toISOString(),
     };
+
+    // Send email notification to Gulmargskihimalaya@gmail.com
+    fetch('https://formsubmit.co/ajax/gulmargskihimalaya@gmail.com', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        Accept: 'application/json',
+      },
+      body: JSON.stringify({
+        _subject: `New Inquiry for: ${booking.selectedPackage}`,
+        _template: 'table',
+        'Full Name': booking.fullName,
+        'Email Address': booking.email,
+        'Phone Number': booking.phone,
+        'WhatsApp Number': booking.whatsapp || 'Same as phone',
+        'Selected Package': booking.selectedPackage,
+        'Arrival Date': booking.arrivalDate,
+        'Departure Date': booking.departureDate,
+        'Number of Guests': booking.guests,
+        'Skiing Experience': booking.experienceLevel,
+        'Accommodation Preference': booking.accommodationPreference,
+        'Additional Requirements': booking.additionalRequirements || 'None',
+      }),
+    }).catch(() => {});
+
     try {
       const res = await fetch('/api/bookings', {
         method: 'POST',
