@@ -291,6 +291,164 @@ export const HomePage: React.FC = () => {
         </div>
       </section>
 
+      {/* 4B. LIVE GULMARG CONDITIONS & MOUNTAIN RECORD */}
+      <section className="py-20 bg-[#0A192F]/80 text-white border-t border-b border-white/10">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="glass-card p-6 rounded-2xl">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#A8DADC]">
+                Gulmarg Weather
+              </span>
+              <p className="font-display font-extrabold text-3xl mt-2">-4°C</p>
+              <p className="text-sm text-slate-200 mt-1">Mostly clear • Light alpine wind</p>
+              <p className="text-xs text-slate-400 mt-3">Gulmarg Bowl (2,650m) – Apharwat (4,267m)</p>
+            </div>
+            <div className="glass-card p-6 rounded-2xl">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#A8DADC]">
+                Snow &amp; Powder Forecast
+              </span>
+              <p className="font-display font-extrabold text-3xl mt-2">Fresh Powder</p>
+              <p className="text-sm text-slate-200 mt-1">Peak Season: Dec – Apr (Jan–Mar Best)</p>
+              <p className="text-xs text-slate-400 mt-3">Dry Himalayan powder across all bowls</p>
+            </div>
+            <div className="glass-card p-6 rounded-2xl">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#A8DADC]">
+                Avalanche &amp; Safety Advisory
+              </span>
+              <p className="font-display font-extrabold text-2xl mt-2">Guided Backcountry</p>
+              <p className="text-sm text-slate-200 mt-1">
+                Always check daily Gulmarg Avalanche Center advisories before going out of bounds.
+              </p>
+              <p className="text-xs text-[#A8DADC] mt-3">Beacon • Shovel • Probe briefed daily</p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="glass-card p-6 rounded-2xl">
+              <h3 className="font-display font-bold text-xl text-white">Since 1999</h3>
+              <p className="text-sm text-slate-300 mt-2">
+                Over two decades of guiding, ski instruction, and winter hospitality in Gulmarg,
+                Kashmir.
+              </p>
+            </div>
+            <div className="glass-card p-6 rounded-2xl">
+              <h3 className="font-display font-bold text-xl text-white">Local Mountain Guides</h3>
+              <p className="text-sm text-slate-300 mt-2">
+                Born and raised in Gulmarg with 10–30+ years of experience on Mt. Apharwat.
+              </p>
+            </div>
+            <div className="glass-card p-6 rounded-2xl">
+              <h3 className="font-display font-bold text-xl text-white">Safety-First Culture</h3>
+              <p className="text-sm text-slate-300 mt-2">
+                Structured progression for beginners and terrain-checked lines for freeriders.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* 4C. RESORT DETAILS, HELI-SKIING, GONDOLA & TERRAIN */}
+      <section className="py-20 bg-transparent text-white">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+          <div className="text-center max-w-3xl mx-auto">
+            <span className="text-xs font-bold uppercase tracking-[0.2em] text-[#A8DADC]">
+              Explore Mt. Apharwat &amp; Gulmarg
+            </span>
+            <h2 className="font-display font-bold text-3xl sm:text-4xl mt-2">
+              Resort Details, Terrain &amp; Heli-Skiing
+            </h2>
+          </div>
+
+          {/* Heli-Skiing Feature */}
+          <div className="glass-card rounded-3xl overflow-hidden grid grid-cols-1 lg:grid-cols-2 items-center">
+            <img
+              src="/images/heli-ski.jpg"
+              alt="Heli-Skiing in Gulmarg Kashmir Himalayas"
+              className="w-full h-80 lg:h-full object-cover"
+            />
+            <div className="p-8 sm:p-10 space-y-4">
+              <span className="text-xs font-bold uppercase tracking-widest text-[#A8DADC]">
+                High-Alpine Freeride
+              </span>
+              <h3 className="font-display font-bold text-2xl sm:text-3xl">
+                Heli-Skiing in Gulmarg
+              </h3>
+              <p className="text-sm text-slate-200 leading-relaxed">
+                Access untouched Pir Panjal powder ridges beyond the Gondola with dedicated
+                heli-skiing coordination and experienced local mountain guides.
+              </p>
+              <Link
+                to="/booking?package=Heli-Skiing%20Enquiry"
+                className="inline-block px-6 py-3 rounded-full bg-[#A8DADC] text-[#0A192F] text-xs font-bold hover:bg-white transition-colors"
+              >
+                Enquire for Heli-Skiing
+              </Link>
+            </div>
+          </div>
+
+          {/* Resort Details, Gondola, Role of Guide, Accommodation */}
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="glass-card p-7 rounded-2xl space-y-2">
+              <h3 className="font-display font-bold text-xl text-[#A8DADC]">
+                Resort Details &amp; How to Reach Gondola
+              </h3>
+              <p className="text-sm text-slate-200 leading-relaxed">
+                Gulmarg (2,650m) is 55 km (~2 hours) from Srinagar Airport (SXR). The{' '}
+                <strong>Gulmarg Gondola</strong> rises from the village base to{' '}
+                <strong>Kongdori (Phase 1, 3,100m)</strong> and{' '}
+                <strong>Apharwat Peak (Phase 2, 3,950m–4,267m)</strong>.
+              </p>
+            </div>
+            <div className="glass-card p-7 rounded-2xl space-y-2">
+              <h3 className="font-display font-bold text-xl text-[#A8DADC]">
+                Role of a Skiing Guide in Gulmarg
+              </h3>
+              <p className="text-sm text-slate-200 leading-relaxed">
+                A local Gulmarg ski guide assesses daily snowpack, navigates complex alpine bowls
+                and forest glades, manages lift timing, and keeps every run safe and memorable.
+              </p>
+            </div>
+            <div className="glass-card p-7 rounded-2xl space-y-2 md:col-span-2">
+              <h3 className="font-display font-bold text-xl text-[#A8DADC]">
+                Closest Accommodation Options Near the Slope
+              </h3>
+              <p className="text-sm text-slate-200 leading-relaxed">
+                Stay steps away from the Gondola and beginner meadows at top slope-side hotels
+                including <strong>Hotel Hilltop</strong>, <strong>Grand Mumtaz</strong>, and{' '}
+                <strong>Alpine Ridge</strong>—all available through our packages.
+              </p>
+            </div>
+          </div>
+
+          {/* Terrain: Main Gondola Bowl, Inbound, Outbound, Backcountry */}
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {[
+              {
+                title: 'Main Gondola Bowl',
+                desc: 'Wide-open alpine bowl beneath Apharwat Peak with long, sweeping powder descents.',
+              },
+              {
+                title: 'Inbound',
+                desc: 'Patrolled and groomed beginner-to-intermediate runs around Kongdori & the village.',
+              },
+              {
+                title: 'Outbound',
+                desc: 'Guided off-piste chutes and ridges extending beyond the main patrolled boundary.',
+              },
+              {
+                title: 'Backcountry & Terrain',
+                desc: 'Untouched Pir Panjal bowls, pine glades to Baba Reshi, and steep alpine lines.',
+              },
+            ].map((zone) => (
+              <div key={zone.title} className="glass-card p-6 rounded-2xl">
+                <h4 className="font-display font-bold text-lg text-white">{zone.title}</h4>
+                <p className="text-xs text-slate-300 mt-2 leading-relaxed">{zone.desc}</p>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* 5. WHY CHOOSE GULMARG SKI HIMALAYA & INSTRUCTORS */}
       <section className="py-20 bg-white">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
