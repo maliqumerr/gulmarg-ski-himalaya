@@ -33,10 +33,29 @@ const FAQS = [
   },
 ];
 
+const HERO_SLIDES = [
+  {
+    src: '/images/hero-bg.jpg',
+    alt: 'Gulmarg Himalayan snow peaks at blue hour',
+  },
+  {
+    src: '/images/hero-heli.jpg',
+    alt: 'Heli-skiing in Gulmarg Kashmir Himalayas',
+  },
+];
+
 export const HomePage: React.FC = () => {
   const { settings, packages, testimonials, gallery, buildWhatsAppUrl } = useStore();
   const [openFaq, setOpenFaq] = useState<number | null>(0);
   const [scrollY, setScrollY] = useState(0);
+  const [heroSlide, setHeroSlide] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
+    }, 5000);
+    return () => clearInterval(timer);
+  }, []);
 
   useEffect(() => {
     let rafId: number;
@@ -65,15 +84,35 @@ export const HomePage: React.FC = () => {
         className="relative min-h-[85vh] flex items-center justify-center overflow-hidden bg-[#0A192F]"
         style={{ perspective: '1200px' }}
       >
-        <img
-          src="/images/hero-bg.jpg"
-          alt="Gulmarg Himalayan snow peaks at blue hour"
-          style={{
-            transform: `translate3d(0, ${scrollY * 0.28}px, 0) scale(${1 + scrollY * 0.0002})`,
-          }}
-          className="absolute inset-0 w-full h-full object-cover object-center opacity-85 will-change-transform"
-        />
+        {HERO_SLIDES.map((slide, idx) => (
+          <img
+            key={slide.src}
+            src={slide.src}
+            alt={slide.alt}
+            style={{
+              transform: `translate3d(0, ${scrollY * 0.28}px, 0) scale(${1 + scrollY * 0.0002})`,
+            }}
+            className={`absolute inset-0 w-full h-full object-cover object-center will-change-transform transition-opacity duration-1000 ${
+              heroSlide === idx ? 'opacity-85' : 'opacity-0'
+            }`}
+          />
+        ))}
         <div className="absolute inset-0 bg-gradient-to-b from-[#0A192F]/70 via-[#0A192F]/45 to-[#0A192F]/85" />
+
+        {/* Slide Indicators */}
+        <div className="absolute bottom-6 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+          {HERO_SLIDES.map((slide, idx) => (
+            <button
+              key={slide.src}
+              type="button"
+              onClick={() => setHeroSlide(idx)}
+              aria-label={`Show slide ${idx + 1}`}
+              className={`h-2 rounded-full transition-all cursor-pointer ${
+                heroSlide === idx ? 'w-8 bg-[#A8DADC]' : 'w-2 bg-white/40 hover:bg-white/70'
+              }`}
+            />
+          ))}
+        </div>
 
         <div
           style={{ transform: `translate3d(0, ${scrollY * -0.14}px, 0)` }}
