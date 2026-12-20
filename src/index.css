@@ -91,6 +91,16 @@
   transform: translate3d(15%, 15%, 0) scale(1.15);
 }
 
+@media (max-width: 768px) {
+  .parallax-bg {
+    background-attachment: scroll;
+  }
+  .glass-card {
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+  }
+}
+
 .glass-card-light {
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(16px);
