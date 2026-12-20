@@ -42,6 +42,10 @@ const HERO_SLIDES = [
     src: '/images/hero-heli.jpg',
     alt: 'Heli-skiing in Gulmarg Kashmir Himalayas',
   },
+  {
+    src: '/images/hero-heli-2.jpg',
+    alt: 'Heli-skiing landing zone in Gulmarg Kashmir',
+  },
 ];
 
 export const HomePage: React.FC = () => {
@@ -53,7 +57,7 @@ export const HomePage: React.FC = () => {
   useEffect(() => {
     const timer = setInterval(() => {
       setHeroSlide((prev) => (prev + 1) % HERO_SLIDES.length);
-    }, 5000);
+    }, 3000);
     return () => clearInterval(timer);
   }, []);
 
